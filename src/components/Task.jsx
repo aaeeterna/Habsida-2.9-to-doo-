@@ -14,7 +14,7 @@ function Task({
   const [draft, setDraft] = useState(title);
 
   const handleEditClick = () => {
-    setDraft(title); // подставляем актуальное название в поле
+    setDraft(title);
     onStartEdit(id);
   };
 
@@ -24,7 +24,7 @@ function Task({
       if (newTitle) {
         onUpdateTitle(id, newTitle);
       } else {
-        onCancelEdit(id); // пустое название не сохраняем
+        onCancelEdit(id);
       }
     }
     if (e.key === "Escape") {
