@@ -1,7 +1,7 @@
 import Task from "./Task";
 
 function TaskList({
-  tasks,
+  tasks = [],
   onToggle,
   onDelete,
   onStartEdit,
@@ -15,6 +15,7 @@ function TaskList({
           key={task.id}
           id={task.id}
           title={task.title}
+          createdAt={task.createdAt}
           completed={task.completed}
           editing={task.editing}
           onToggle={onToggle}

@@ -1,9 +1,16 @@
 import TaskFilter from "./TaskFilter";
 
-function Footer({ activeCount, filter, onFilterChange, onClearCompleted }) {
+function Footer({
+  activeCount = 0,
+  filter = "all",
+  onFilterChange,
+  onClearCompleted,
+}) {
   return (
     <footer className="footer">
-      <span className="todo-count">{activeCount} items left</span>
+      <span className="todo-count">
+        {activeCount} {activeCount === 1 ? "item" : "items"} left
+      </span>
 
       <TaskFilter filter={filter} onChange={onFilterChange} />
 

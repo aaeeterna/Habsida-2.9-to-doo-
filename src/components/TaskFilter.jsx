@@ -4,7 +4,7 @@ const FILTERS = [
   { value: "completed", label: "Completed" },
 ];
 
-function TasksFilter({ filter, onChange }) {
+function TaskFilter({ filter = "all", onChange }) {
   return (
     <ul className="filters">
       {FILTERS.map(({ value, label }) => (
@@ -21,4 +21,4 @@ function TasksFilter({ filter, onChange }) {
   );
 }
 
-export default TasksFilter;
+export default TaskFilter;

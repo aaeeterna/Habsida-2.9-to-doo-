@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { formatDistanceToNow } from "date-fns";
 
 function Task({
   id,
   title,
+  createdAt,
   completed = false,
   editing = false,
   onToggle,
@@ -12,6 +14,17 @@ function Task({
   onUpdateTitle,
 }) {
   const [draft, setDraft] = useState(title);
+  const [, setTick] = useState(0);
+
+  useEffect(() => {
+    const timerId = setInterval(() => setTick((t) => t + 1), 5000);
+    return () => clearInterval(timerId);
+  }, []);
+
+  const created = formatDistanceToNow(createdAt, {
+    addSuffix: true,
+    includeSeconds: true,
+  });
 
   const handleEditClick = () => {
     setDraft(title);
@@ -46,6 +59,7 @@ function Task({
 
         <label>
           <span className="description">{title}</span>
+          <span className="created">created {created}</span>
         </label>
 
         <button className="icon icon-edit" onClick={handleEditClick} />
